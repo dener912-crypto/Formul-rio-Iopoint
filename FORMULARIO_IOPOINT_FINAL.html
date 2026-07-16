@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário iopoint</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+        
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+        
+        .tagline {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+        
+        .subtitle {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+        
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .question {
+            margin-bottom: 32px;
+        }
+        
+        .question-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 14px;
+            display: block;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .option-wrapper:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+        
+        .option-wrapper input[type="radio"] {
+            cursor: pointer;
+        }
+        
+        .option-text {
+            font-size: 14px;
+            color: #333;
+            flex: 1;
+        }
+        
+        .divider {
+            height: 1px;
+            background: #e5e7eb;
+            margin: 40px 0;
+        }
+        
+        .sugestao-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 24px;
+            margin-top: 20px;
+        }
+        
+        .contact-section {
+            background: #f0f9ff;
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid #bfdbfe;
+            margin-top: 40px;
+        }
+        
+        .contact-section h3 {
+            font-size: 16px;
+            color: #1e40af;
+            margin-bottom: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 6px;
+        }
+        
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .checkbox-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 12px 0;
+        }
+        
+        .checkbox-wrapper input[type="checkbox"] {
+            margin-top: 4px;
+            cursor: pointer;
+        }
+        
+        .checkbox-text {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.4;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #3b82f6;
+            border: 2px solid #3b82f6;
+        }
+        
+        .btn-secondary:hover {
+            background: #eff6ff;
+        }
+        
+        .footer {
+            padding: 20px 30px;
+            background: #f9fafb;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .footer a {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+        
+        .success-message {
+            display: none;
+            padding: 16px;
+            background: #ecfdf5;
+            border: 1px solid #86efac;
+            border-radius: 8px;
+            color: #166534;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .required {
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">iopoint</div>
+            <div class="tagline">Formulário iopoint</div>
+            <div class="subtitle">Ajude-nos a servir melhor sua empresa</div>
+        </div>
+        
+        <div class="content">
+            <div class="success-message" id="successMsg">
+                ✓ Obrigado! Entraremos em contato em breve.
+            </div>
+            
+            <form id="spinForm">
+                <!-- PERGUNTA 1 -->
+                <div class="question">
+                    <label class="question-label">1. Quantos colaboradores sua empresa tem? <span class="required">*</span></label>
+                    <div class="options">
+                        <div class="option-wrapper">
+                            <input type="radio" name="porte" value="menos-10" required>
+                            <span class="option-text">Menos de 10 colaboradores</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="porte" value="10-50" required>
+                            <span class="option-text">10 a 50 colaboradores</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="porte" value="50-150" required>
+                            <span class="option-text">50 a 150 colaboradores</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="porte" value="150-300" required>
+                            <span class="option-text">150 a 300 colaboradores</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="porte" value="300+" required>
+                            <span class="option-text">Mais de 300 colaboradores</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PERGUNTA 2 -->
+                <div class="question">
+                    <label class="question-label">2. Qual sistema de ponto vocês usam atualmente? <span class="required">*</span></label>
+                    <div class="options">
+                        <div class="option-wrapper">
+                            <input type="radio" name="sistema" value="excel" required>
+                            <span class="option-text">Excel / Planilhas / Controle Manual</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="sistema" value="totvs" required>
+                            <span class="option-text">Totvs / Senior / Alterdata</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="sistema" value="outro-eletronico" required>
+                            <span class="option-text">Outro sistema eletrônico</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="sistema" value="nao-tem" required>
+                            <span class="option-text">Não temos sistema formal</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PERGUNTA 3 -->
+                <div class="question">
+                    <label class="question-label">3. Qual é o maior desafio com seu controle de ponto? <span class="required">*</span></label>
+                    <div class="options">
+                        <div class="option-wrapper">
+                            <input type="radio" name="desafio_principal" value="retrabalho" required>
+                            <span class="option-text">Muito retrabalho (corrigir erros)</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="desafio_principal" value="fraude" required>
+                            <span class="option-text">Fraude de ponto (funcionários burlam)</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="desafio_principal" value="conformidade" required>
+                            <span class="option-text">Risco legal / Conformidade com eSocial</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="desafio_principal" value="inexistente" required>
+                            <span class="option-text">Não temos grandes desafios</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PERGUNTA 4 -->
+                <div class="question">
+                    <label class="question-label">4. Quanto tempo sua equipe de RH gasta MENSALMENTE corrigindo/ajustando ponto? <span class="required">*</span></label>
+                    <div class="options">
+                        <div class="option-wrapper">
+                            <input type="radio" name="tempo_retrabalho" value="menos-10" required>
+                            <span class="option-text">Menos de 10 horas</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="tempo_retrabalho" value="10-30" required>
+                            <span class="option-text">10 a 30 horas</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="tempo_retrabalho" value="30-60" required>
+                            <span class="option-text">30 a 60 horas</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="tempo_retrabalho" value="mais-60" required>
+                            <span class="option-text">Mais de 60 horas</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PERGUNTA 5 -->
+                <div class="question">
+                    <label class="question-label">5. Como esse retrabalho de ponto impacta no trabalho estratégico de RH? <span class="required">*</span></label>
+                    <div class="options">
+                        <div class="option-wrapper">
+                            <input type="radio" name="impacto_rh" value="muito-impacta" required>
+                            <span class="option-text">Muito! Não conseguimos fazer trabalho estratégico</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="impacto_rh" value="bastante-impacta" required>
+                            <span class="option-text">Bastante. Limita projetos de RH</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="impacto_rh" value="pouco-impacta" required>
+                            <span class="option-text">Pouco. Conseguimos equilibrar</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="impacto_rh" value="sem-impacta" required>
+                            <span class="option-text">Sem impacto. Fluxo está ok</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PERGUNTA 6 -->
+                <div class="question">
+                    <label class="question-label">6. Vocês já enfrentaram algum problema legal ou processo por erro/contestação de ponto? <span class="required">*</span></label>
+                    <div class="options">
+                        <div class="option-wrapper">
+                            <input type="radio" name="problema_legal" value="sim-processo" required>
+                            <span class="option-text">Sim, tivemos processo trabalhista</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="problema_legal" value="sim-contestacao" required>
+                            <span class="option-text">Sim, contestações (mas sem processo)</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="problema_legal" value="nao-mas-preocupa" required>
+                            <span class="option-text">Não, mas é uma preocupação</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="problema_legal" value="nao-sem-preocupa" required>
+                            <span class="option-text">Não e não me preocupa</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PERGUNTA 7 -->
+                <div class="question">
+                    <label class="question-label">7. Se calcularmos as horas gastas com retrabalho de ponto EM VALORES, quanto isso representa MENSALMENTE? <span class="required">*</span></label>
+                    <div class="options">
+                        <div class="option-wrapper">
+                            <input type="radio" name="custo_financeiro" value="menos-1k" required>
+                            <span class="option-text">Menos de R$ 1 mil/mês</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="custo_financeiro" value="1k-3k" required>
+                            <span class="option-text">R$ 1 a 3 mil/mês</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="custo_financeiro" value="3k-8k" required>
+                            <span class="option-text">R$ 3 a 8 mil/mês</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="custo_financeiro" value="mais-8k" required>
+                            <span class="option-text">Mais de R$ 8 mil/mês</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PERGUNTA 8 -->
+                <div class="question">
+                    <label class="question-label">8. Se esse problema continuar nos próximos 12 meses, qual será a consequência? <span class="required">*</span></label>
+                    <div class="options">
+                        <div class="option-wrapper">
+                            <input type="radio" name="futuro_impacto" value="equipe-queimada" required>
+                            <span class="option-text">Equipe queimada (alta rotatividade)</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="futuro_impacto" value="risco-legal-grave" required>
+                            <span class="option-text">Risco legal grave (processos, multas)</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="futuro_impacto" value="custo-explode" required>
+                            <span class="option-text">Custo explode ainda mais</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="futuro_impacto" value="sem-perspectiva" required>
+                            <span class="option-text">Sem consequência significativa</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PERGUNTA 9 -->
+                <div class="question">
+                    <label class="question-label">9. Se pudesse implementar uma solução AGORA, o que seria prioritário? <span class="required">*</span></label>
+                    <div class="options">
+                        <div class="option-wrapper">
+                            <input type="radio" name="prioridade" value="reduzir-retrabalho" required>
+                            <span class="option-text">Reduzir drasticamente o retrabalho</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="prioridade" value="eliminar-fraude" required>
+                            <span class="option-text">Eliminar fraude / garantir precisão 100%</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="prioridade" value="conformidade-legal" required>
+                            <span class="option-text">Garantir conformidade legal</span>
+                        </div>
+                        <div class="option-wrapper">
+                            <input type="radio" name="prioridade" value="economizar" required>
+                            <span class="option-text">Economizar dinheiro que está sendo gasto</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SUGESTÃO -->
+                <div class="sugestao-title">Sua Sugestão</div>
+
+                <div class="question">
+                    <label class="question-label">10. Há algo que o iopoint poderia oferecer que deixaria você mais satisfeito? <span style="color: #999;">(Opcional)</span></label>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <textarea name="sugestoes" placeholder="Ex: Integração com sistema X, app mobile mais completo, relatórios customizados, etc..." style="min-height: 80px; resize: vertical;"></textarea>
+                    </div>
+                </div>
+
+                <!-- CONTATO -->
+                <div class="divider"></div>
+                <div class="contact-section">
+                    <h3>Entrar em contato</h3>
+                    
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="quero-contato" name="quero_contato">
+                        <label for="quero-contato" class="checkbox-text">
+                            Sim, quero conhecer melhor o sistema iopoint e conversar sobre como resolver nosso problema
+                        </label>
+                    </div>
+                    
+                    <div id="contactInfo" style="display: none; margin-top: 18px;">
+                        <div class="form-group">
+                            <label>Seu nome <span class="required">*</span></label>
+                            <input type="text" name="nome" placeholder="João Silva">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Seu cargo <span class="required">*</span></label>
+                            <input type="text" name="cargo" placeholder="Gerente de RH">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Email <span class="required">*</span></label>
+                            <input type="email" name="email" placeholder="seu.email@empresa.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>WhatsApp <span class="required">*</span></label>
+                            <input type="text" name="whatsapp" placeholder="(54) 99607-0360">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Nome da Empresa <span class="required">*</span></label>
+                            <input type="text" name="empresa" placeholder="Empresa ABC Ltda">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Melhor horário para ligação (opcional)</label>
+                            <input type="text" name="horario" placeholder="Segunda de manhã, Terça à tarde, etc">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button type="reset" class="btn btn-secondary">Limpar</button>
+                    <button type="submit" class="btn btn-primary">Enviar</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 iopoint Caxias do Sul | Seu ponto eletrônico inteligente</p>
+            <p style="margin-top: 12px; font-size: 13px;">
+                <strong>Dener Pradebon</strong> | (54) 99607-0360<br>
+                <strong>Ismael Possa</strong> | (54) 99607-0360<br>
+                📧 <strong>caxias30@iopoint.com.br</strong>
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        const form = document.getElementById('spinForm');
+        const queroContatoCheckbox = document.getElementById('quero-contato');
+        const contactInfo = document.getElementById('contactInfo');
+        const successMsg = document.getElementById('successMsg');
+        
+        queroContatoCheckbox.addEventListener('change', function() {
+            contactInfo.style.display = this.checked ? 'block' : 'none';
+        });
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+            
+            if (queroContatoCheckbox.checked) {
+                const required = ['nome', 'cargo', 'email', 'whatsapp', 'empresa'];
+                const missing = required.filter(field => !data[field]);
+                
+                if (missing.length > 0) {
+                    alert('Favor preencher todos os campos de contato');
+                    return;
+                }
+            }
+            
+            console.log('Dados do formulário:', data);
+            
+            successMsg.style.display = 'block';
+            form.style.display = 'none';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
